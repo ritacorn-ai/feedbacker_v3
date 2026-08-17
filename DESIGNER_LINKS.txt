@@ -1,0 +1,27 @@
+# Персональные ссылки дизайнеров (Feedbacker v2)
+# Base: https://i.transport.mos.ru/des_feedback?designer=<id>
+
+# Отделы (picker):
+# https://i.transport.mos.ru/des_feedback?design=web
+# https://i.transport.mos.ru/des_feedback?design=graph
+
+Дарья Джафарова	https://i.transport.mos.ru/des_feedback?designer=darya
+Елизавета Тимонина	https://i.transport.mos.ru/des_feedback?designer=elizaveta
+Елена Вылейко	https://i.transport.mos.ru/des_feedback?designer=elena
+Анна Ткаченко	https://i.transport.mos.ru/des_feedback?designer=annat
+Анна Евдокимова	https://i.transport.mos.ru/des_feedback?designer=annae
+Глеб Любавский	https://i.transport.mos.ru/des_feedback?designer=gleb
+Константин Курылев	https://i.transport.mos.ru/des_feedback?designer=konstantin
+Александр Кравец	https://i.transport.mos.ru/des_feedback?designer=alexk
+Александр Чулин	https://i.transport.mos.ru/des_feedback?designer=alexch
+Александр Зюзиков	https://i.transport.mos.ru/des_feedback?designer=alexz
+Вадим Пьявкин	https://i.transport.mos.ru/des_feedback?designer=vadim
+Арсений Логачев	https://i.transport.mos.ru/des_feedback?designer=arseniy
+Евгения Балашова	https://i.transport.mos.ru/des_feedback?designer=evgeniya
+Мария Первакова	https://i.transport.mos.ru/des_feedback?designer=mariya
+Маргарита Пазынюк	https://i.transport.mos.ru/des_feedback?designer=margarita
+Павел Медников	https://i.transport.mos.ru/des_feedback?designer=pavel
+Екатерина Фатеева	https://i.transport.mos.ru/des_feedback?designer=ekaterina
+Сергей Губерин	https://i.transport.mos.ru/des_feedback?designer=sergey
+Вероника Конева	https://i.transport.mos.ru/des_feedback?designer=veronika
+Камила Гилязетдинова	https://i.transport.mos.ru/des_feedback?designer=kamila

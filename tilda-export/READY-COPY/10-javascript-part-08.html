@@ -1,0 +1,1117 @@
+<!-- БЛОК 10 — JAVASCRIPT, ЧАСТЬ 8 ИЗ 8 -->
+<script type="text/plain" data-feedbacker-t123-js="08">		"/assets/fire25.png",
+		"/assets/fire26.png",
+		"/assets/fire27.png",
+		"/assets/fire30.png",
+		"/assets/fire31.png",
+		"/assets/fire32.png",
+		"/assets/fire00.png"
+	]
+};
+function D(e, t = "normal") {
+	ce[e]?.forEach((e) => E(e, { priority: t }));
+	let n = v.find((t) => t.id === e)?.off;
+	n && E(n, { priority: t });
+}
+function O(e) {
+	return Promise.all((e ?? []).map((e) => se(e, { priority: "high" })));
+}
+function le(e, t) {
+	let [n, r] = (0, l.useState)(!1);
+	return (0, l.useEffect)(() => {
+		if (!t) {
+			r(!1);
+			return;
+		}
+		let n = !1;
+		return r(!1), O(ce[e]).then(() => {
+			n || r(!0);
+		}), () => {
+			n = !0;
+		};
+	}, [e, t]), n;
+}
+function ue(e, t = "normal") {
+	C(e).forEach((e) => E(e.icon, { priority: t }));
+}
+function de(e, t = "normal") {
+	e.people.forEach((e, n) => {
+		E(e.avatar, { priority: t === "high" && n < 6 ? "high" : t });
+	});
+}
+function fe(e, t, n = "high") {
+	let r = n === "high" ? "high" : n;
+	ce[t]?.forEach((e) => E(e, { priority: r }));
+	let i = v.find((e) => e.id === t)?.off;
+	i && E(i, { priority: r }), e?.avatar && E(e.avatar, { priority: r }), E("/assets/glow.svg", { priority: n }), v.forEach((e) => {
+		e.id !== t && E(e.off, { priority: "idle" });
+	}), ue(t, n);
+}
+var k = (0, l.forwardRef)(function({ src: e, alt: t = "", className: n, priority: r = !1, ...i }, a) {
+	return /* @__PURE__ */ (0, _.jsx)("img", {
+		ref: a,
+		src: e,
+		alt: t,
+		className: n,
+		decoding: "async",
+		loading: r ? "eager" : "lazy",
+		fetchPriority: r ? "high" : "low",
+		...i
+	});
+});
+function A(e) {
+	return {
+		WebkitMaskImage: `url("${e}")`,
+		maskImage: `url("${e}")`,
+		WebkitMaskSize: "contain",
+		maskSize: "contain",
+		WebkitMaskPosition: "center bottom",
+		maskPosition: "center bottom",
+		WebkitMaskRepeat: "no-repeat",
+		maskRepeat: "no-repeat"
+	};
+}
+function j(e) {
+	let t = (0, l.useRef)(null), [n, r] = (0, l.useState)(!1);
+	return (0, l.useLayoutEffect)(() => {
+		let e = t.current;
+		if (e?.complete && e.naturalWidth > 0) {
+			r(!0);
+			return;
+		}
+		r(!1);
+	}, [e]), {
+		imgRef: t,
+		loaded: n,
+		markLoaded: () => r(!0)
+	};
+}
+var pe = {
+	graph: {
+		id: "graph",
+		label: "Графический дизайн",
+		people: [
+			{
+				id: "darya",
+				name: "Дарья",
+				surname: "Джафарова",
+				fullName: "Дарья Джафарова",
+				shortName: "Дарьи Д.",
+				role: "Начальник отдела",
+				avatar: w.darya
+			},
+			{
+				id: "elizaveta",
+				name: "Елизавета",
+				surname: "Тимонина",
+				fullName: "Елизавета Тимонина",
+				shortName: "Елизаветы Т.",
+				role: "Графический дизайнер",
+				avatar: w.elizaveta
+			},
+			{
+				id: "elena",
+				name: "Елена",
+				surname: "Вылейко",
+				fullName: "Елена Вылейко",
+				shortName: "Елены В.",
+				role: "Графический дизайнер",
+				avatar: w.elena
+			},
+			{
+				id: "annat",
+				name: "Анна",
+				surname: "Ткаченко",
+				fullName: "Анна Ткаченко",
+				shortName: "Анны Т.",
+				role: "Графический дизайнер",
+				avatar: w.anna1
+			},
+			{
+				id: "annae",
+				name: "Анна",
+				surname: "Евдокимова",
+				fullName: "Анна Евдокимова",
+				shortName: "Анны Е.",
+				role: "Коммуникационный дизайнер",
+				avatar: w.anna2
+			}
+		]
+	},
+	web: {
+		id: "web",
+		label: "Web-дизайн",
+		people: [
+			{
+				id: "gleb",
+				name: "Глеб",
+				surname: "Любавский",
+				fullName: "Глеб Любавский",
+				shortName: "Глеба Л.",
+				role: "Начальник отдела",
+				avatar: T("gleb")
+			},
+			{
+				id: "konstantin",
+				name: "Константин",
+				surname: "Курылев",
+				fullName: "Константин Курылев",
+				shortName: "Константина К.",
+				role: "Тимлид продуктового дизайна",
+				avatar: T("konstantin")
+			},
+			{
+				id: "alexk",
+				name: "Александр",
+				surname: "Кравец",
+				fullName: "Александр Кравец",
+				shortName: "Александра К.",
+				role: "UX/UI дизайнер",
+				avatar: T("alex1")
+			},
+			{
+				id: "alexch",
+				name: "Александр",
+				surname: "Чулин",
+				fullName: "Александр Чулин",
+				shortName: "Александра Ч.",
+				role: "UX/UI дизайнер",
+				avatar: T("alex2")
+			},
+			{
+				id: "alexz",
+				name: "Александр",
+				surname: "Зюзиков",
+				fullName: "Александр Зюзиков",
+				shortName: "Александра З.",
+				role: "Mobile дизайнер",
+				avatar: T("alex3")
+			},
+			{
+				id: "vadim",
+				name: "Вадим",
+				surname: "Пьявкин",
+				fullName: "Вадим Пьявкин",
+				shortName: "Вадима П.",
+				role: "Motion‑дизайнер",
+				avatar: T("vadim")
+			},
+			{
+				id: "arseniy",
+				name: "Арсений",
+				surname: "Логачев",
+				fullName: "Арсений Логачев",
+				shortName: "Арсения Л.",
+				role: "Frontend‑разработчик",
+				avatar: T("arseniy")
+			},
+			{
+				id: "evgeniya",
+				name: "Евгения",
+				surname: "Балашова",
+				fullName: "Евгения Балашова",
+				shortName: "Евгении Б.",
+				role: "UX/UI дизайнер",
+				avatar: T("evgeniya")
+			},
+			{
+				id: "mariya",
+				name: "Мария",
+				surname: "Первакова",
+				fullName: "Мария Первакова",
+				shortName: "Марии П.",
+				role: "UX/UI дизайнер",
+				avatar: T("mariya")
+			},
+			{
+				id: "margarita",
+				name: "Маргарита",
+				surname: "Пазынюк",
+				fullName: "Маргарита Пазынюк",
+				shortName: "Маргариты П.",
+				role: "UX/UI дизайнер",
+				avatar: T("margarita"),
+				avatarHero: ie("margarita")
+			},
+			{
+				id: "pavel",
+				name: "Павел",
+				surname: "Медников",
+				fullName: "Павел Медников",
+				shortName: "Павла М.",
+				role: "UX/UI дизайнер",
+				avatar: T("pavel")
+			},
+			{
+				id: "ekaterina",
+				name: "Екатерина",
+				surname: "Фатеева",
+				fullName: "Екатерина Фатеева",
+				shortName: "Екатерины Ф.",
+				role: "Администратор проектов",
+				avatar: T("ekaterina")
+			},
+			{
+				id: "sergey",
+				name: "Сергей",
+				surname: "Губерин",
+				fullName: "Сергей Губерин",
+				shortName: "Сергея Г.",
+				role: "UX/UI дизайнер",
+				avatar: T("sergey")
+			},
+			{
+				id: "veronika",
+				name: "Вероника",
+				surname: "Конева",
+				fullName: "Вероника Конева",
+				shortName: "Вероники К.",
+				role: "UX/UI дизайнер",
+				avatar: T("veronika")
+			},
+			{
+				id: "kamila",
+				name: "Камила",
+				surname: "Гилязетдинова",
+				fullName: "Камила Гилязетдинова",
+				shortName: "Камилы Г.",
+				role: "UX/UI дизайнер",
+				avatar: T("kamila")
+			}
+		]
+	}
+}, me = [...pe.graph.people, ...pe.web.people];
+function he(e = typeof window < "u" ? window.location.search : "") {
+	let t = new URLSearchParams(e).get("design");
+	if (!t) return null;
+	let n = String(t).trim().toLowerCase();
+	return n === "graph" ? "graph" : n === "web" ? "web" : null;
+}
+function ge(e = typeof window < "u" ? window.location.search : "") {
+	let t = new URLSearchParams(e), n = t.get("designer") || t.get("utm_content");
+	if (!n) return null;
+	let r = String(n).trim().toLowerCase();
+	return me.find((e) => e.id === r) ? {
+		personId: r,
+		teamId: pe.graph.people.some((e) => e.id === r) ? "graph" : "web"
+	} : null;
+}
+function _e(e) {
+	let t = `${e.pathname}${e.search}${e.hash}`;
+	t !== `${window.location.pathname}${window.location.search}${window.location.hash}` && window.history.pushState({}, "", t);
+}
+function ve(e) {
+	if (typeof window > "u" || e !== "graph" && e !== "web") return;
+	let t = new URL(window.location.href);
+	t.searchParams.delete("utm_content"), t.searchParams.delete("designer"), t.searchParams.set("design", e), _e(t);
+}
+function ye(e) {
+	if (typeof window > "u") return;
+	let t = new URL(window.location.href);
+	t.searchParams.delete("utm_content"), t.searchParams.delete("design"), e ? t.searchParams.set("designer", e) : t.searchParams.delete("designer"), _e(t);
+}
+var be = {
+	viewBox: "0 0 489 427",
+	d: "M244.5 368C244.5 368 55 255 55 148C55 96 96 52 152 52C192 52 228 82 244.5 122C261 82 297 52 337 52C393 52 434 96 434 148C434 255 244.5 368 244.5 368Z"
+};
+function xe({ id: e, hidden: t }) {
+	let n = `heart-sk-grad-${e}`;
+	return /* @__PURE__ */ (0, _.jsxs)("span", {
+		className: `heart-skeleton heart-skeleton--${e}${t ? " is-hidden" : ""}`,
+		"aria-hidden": "true",
+		children: [/* @__PURE__ */ (0, _.jsxs)("svg", {
+			className: "heart-skeleton-art",
+			viewBox: be.viewBox,
+			preserveAspectRatio: "xMidYMid meet",
+			"aria-hidden": "true",
+			children: [/* @__PURE__ */ (0, _.jsx)("defs", { children: /* @__PURE__ */ (0, _.jsxs)("linearGradient", {
+				id: n,
+				x1: "50%",
+				y1: "0%",
+				x2: "50%",
+				y2: "100%",
+				children: [/* @__PURE__ */ (0, _.jsx)("stop", {
+					offset: "0%",
+					stopColor: "#e2c3f9",
+					stopOpacity: "0.44"
+				}), /* @__PURE__ */ (0, _.jsx)("stop", {
+					offset: "100%",
+					stopColor: "#9b7bc4",
+					stopOpacity: "0.24"
+				})]
+			}) }), /* @__PURE__ */ (0, _.jsx)("path", {
+				fill: `url(#${n})`,
+				d: be.d
+			})]
+		}), /* @__PURE__ */ (0, _.jsx)("span", {
+			className: "ui-shimmer ui-shimmer--shaped",
+			"aria-hidden": "true"
+		})]
+	});
+}
+function Se({ item: e, selected: t, breathing: n, onSelect: r }) {
+	let [i, a] = (0, l.useState)(!1), o = t || i, { imgRef: s, loaded: c, markLoaded: u } = j(e.off), d = le(e.id, o), f = o ? d : c;
+	return /* @__PURE__ */ (0, _.jsx)("button", {
+		type: "button",
+		role: "radio",
+		"aria-checked": t,
+		"aria-label": `${e.id}: ${e.label}`,
+		className: [
+			"heart-btn",
+			`heart-btn--${e.id}`,
+			t ? "is-selected" : "",
+			i && !t ? "is-hover" : "",
+			n && !t ? "is-breathing" : "",
+			f ? "is-loaded" : "is-loading"
+		].filter(Boolean).join(" "),
+		onMouseEnter: () => {
+			a(!0), D(e.id, "high");
+		},
+		onMouseLeave: () => a(!1),
+		onFocus: () => a(!0),
+		onBlur: () => a(!1),
+		onClick: () => r(e.id),
+		children: /* @__PURE__ */ (0, _.jsxs)("span", {
+			className: "heart-media",
+			children: [
+				/* @__PURE__ */ (0, _.jsx)(xe, {
+					id: e.id,
+					hidden: f
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					ref: s,
+					src: e.off,
+					className: `heart-off heart-off--${e.id}${o ? " is-hidden" : ""}`,
+					priority: t || n,
+					onLoad: u,
+					onError: u
+				}),
+				o && f && /* @__PURE__ */ (0, _.jsx)("span", {
+					className: "heart-on is-visible",
+					children: /* @__PURE__ */ (0, _.jsx)(Ce, { rating: e.id })
+				})
+			]
+		})
+	});
+}
+function Ce({ rating: e }) {
+	return e === 1 ? /* @__PURE__ */ (0, _.jsx)("div", {
+		className: "heart-active heart-active--broken",
+		"aria-hidden": !0,
+		children: /* @__PURE__ */ (0, _.jsxs)("span", {
+			className: "broken-stack",
+			children: [
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/heart1a.png",
+					className: "piece piece-a",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/heart1b.png",
+					className: "piece piece-b",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/heart1c.png",
+					className: "piece piece-c",
+					priority: !0
+				})
+			]
+		})
+	}) : e === 2 ? /* @__PURE__ */ (0, _.jsxs)("div", {
+		className: "heart-active heart-active--cracked",
+		"aria-hidden": !0,
+		children: [/* @__PURE__ */ (0, _.jsx)(k, {
+			src: "/assets/heart2-chip.png",
+			className: "heart-art heart-chip",
+			priority: !0
+		}), /* @__PURE__ */ (0, _.jsx)(k, {
+			src: "/assets/heart2-on.png",
+			className: "heart-art heart-crack",
+			priority: !0
+		})]
+	}) : e === 3 ? /* @__PURE__ */ (0, _.jsx)("div", {
+		className: "heart-active heart-active--plain",
+		"aria-hidden": !0,
+		children: /* @__PURE__ */ (0, _.jsx)(k, {
+			src: "/assets/heart3-on.png",
+			className: "heart-art",
+			priority: !0
+		})
+	}) : e === 4 ? /* @__PURE__ */ (0, _.jsxs)("div", {
+		className: "heart-active heart-active--sparkle",
+		"aria-hidden": !0,
+		children: [
+			/* @__PURE__ */ (0, _.jsx)(k, {
+				src: "/assets/heart3-on.png",
+				className: "heart-art sparkle-heart",
+				priority: !0
+			}),
+			/* @__PURE__ */ (0, _.jsx)(k, {
+				src: "/assets/sparkle.png",
+				className: "sparkle s1",
+				priority: !0
+			}),
+			/* @__PURE__ */ (0, _.jsx)(k, {
+				src: "/assets/sparkle.png",
+				className: "sparkle s2",
+				priority: !0
+			}),
+			/* @__PURE__ */ (0, _.jsx)(k, {
+				src: "/assets/sparkle.png",
+				className: "sparkle s3",
+				priority: !0
+			})
+		]
+	}) : /* @__PURE__ */ (0, _.jsx)("div", {
+		className: "heart-active heart-active--fire",
+		"aria-hidden": !0,
+		children: /* @__PURE__ */ (0, _.jsxs)("span", {
+			className: "fire-fit",
+			children: [
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire34.png",
+					className: "f f34",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire39.png",
+					className: "f f39",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire35.png",
+					className: "f f35",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire36.png",
+					className: "f f36",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire19.png",
+					className: "f f19",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire20.png",
+					className: "f f20",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire21.png",
+					className: "f f21",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire24.png",
+					className: "f f24",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire-heart.png",
+					className: "f fheart",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire17.png",
+					className: "f f17",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire22.png",
+					className: "f f22",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire23.png",
+					className: "f f23",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire25.png",
+					className: "f f25",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire26.png",
+					className: "f f26",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire27.png",
+					className: "f f27",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire30.png",
+					className: "f f30",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire31.png",
+					className: "f f31",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire32.png",
+					className: "f f32",
+					priority: !0
+				}),
+				/* @__PURE__ */ (0, _.jsx)(k, {
+					src: "/assets/fire00.png",
+					className: "f f00",
+					priority: !0
+				})
+			]
+		})
+	});
+}
+function we({ children: e, onClick: t, className: n = "", disabled: r = !1 }) {
+	return /* @__PURE__ */ (0, _.jsx)("button", {
+		type: "button",
+		className: `btn-primary ${n}${r ? " is-disabled" : ""}`,
+		onClick: t,
+		disabled: r,
+		children: /* @__PURE__ */ (0, _.jsx)("span", {
+			className: "btn-primary-outer",
+			children: /* @__PURE__ */ (0, _.jsxs)("span", {
+				className: "btn-primary-inner",
+				children: [/* @__PURE__ */ (0, _.jsxs)("span", {
+					className: "btn-glows",
+					"aria-hidden": !0,
+					children: [
+						/* @__PURE__ */ (0, _.jsx)(k, {
+							src: "/assets/btn-glow1.svg",
+							className: "btn-glow g1",
+							priority: !0
+						}),
+						/* @__PURE__ */ (0, _.jsx)(k, {
+							src: "/assets/btn-glow2.svg",
+							className: "btn-glow g2",
+							priority: !0
+						}),
+						/* @__PURE__ */ (0, _.jsx)(k, {
+							src: "/assets/btn-glow3.svg",
+							className: "btn-glow g3",
+							priority: !0
+						}),
+						/* @__PURE__ */ (0, _.jsx)(k, {
+							src: "/assets/btn-glow2-hover.svg",
+							className: "btn-glow g2h"
+						}),
+						/* @__PURE__ */ (0, _.jsx)(k, {
+							src: "/assets/btn-glow3-hover.svg",
+							className: "btn-glow g3h"
+						})
+					]
+				}), /* @__PURE__ */ (0, _.jsx)("span", {
+					className: "btn-primary-text",
+					children: e
+				})]
+			})
+		})
+	});
+}
+function Te({ onClose: e }) {
+	return (0, l.useEffect)(() => {
+		let t = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		function n(t) {
+			t.key === "Escape" && e();
+		}
+		return window.addEventListener("keydown", n), () => {
+			document.body.style.overflow = t, window.removeEventListener("keydown", n);
+		};
+	}, [e]), /* @__PURE__ */ (0, _.jsx)("div", {
+		className: "success-modal",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "success-title",
+		onClick: e,
+		children: /* @__PURE__ */ (0, _.jsxs)("div", {
+			className: "success-modal-card",
+			onClick: (e) => e.stopPropagation(),
+			children: [
+				/* @__PURE__ */ (0, _.jsx)("button", {
+					type: "button",
+					className: "success-modal-close",
+					"aria-label": "Закрыть",
+					onClick: e,
+					children: /* @__PURE__ */ (0, _.jsx)("svg", {
+						width: "24",
+						height: "24",
+						viewBox: "0 0 24 24",
+						fill: "none",
+						"aria-hidden": !0,
+						children: /* @__PURE__ */ (0, _.jsx)("path", {
+							d: "M6.4 6.4L17.6 17.6M17.6 6.4L6.4 17.6",
+							stroke: "currentColor",
+							strokeWidth: "1.6",
+							strokeLinecap: "round"
+						})
+					})
+				}),
+				/* @__PURE__ */ (0, _.jsx)("div", {
+					className: "success-modal-check",
+					"aria-hidden": !0,
+					children: /* @__PURE__ */ (0, _.jsxs)("svg", {
+						className: "success-check-svg",
+						viewBox: "0 0 120 120",
+						width: "150",
+						height: "150",
+						children: [
+							/* @__PURE__ */ (0, _.jsx)("circle", {
+								className: "success-check-ring",
+								cx: "60",
+								cy: "60",
+								r: "46"
+							}),
+							/* @__PURE__ */ (0, _.jsx)("circle", {
+								className: "success-check-fill",
+								cx: "60",
+								cy: "60",
+								r: "40"
+							}),
+							/* @__PURE__ */ (0, _.jsx)("path", {
+								className: "success-check-tick",
+								d: "M38 62.5 L53 77 L84 44",
+								fill: "none",
+								strokeLinecap: "round",
+								strokeLinejoin: "round"
+							})
+						]
+					})
+				}),
+				/* @__PURE__ */ (0, _.jsx)("p", {
+					id: "success-title",
+					className: "success-modal-text",
+					children: "Спасибо, что оценили нашу работу!"
+				}),
+				/* @__PURE__ */ (0, _.jsx)("button", {
+					type: "button",
+					className: "success-modal-btn",
+					onClick: e,
+					children: "Оценить ещё"
+				})
+			]
+		})
+	});
+}
+function Ee({ person: e, className: t = "", priority: n = !1 }) {
+	let { imgRef: r, loaded: i, markLoaded: a } = j(e.avatar);
+	return /* @__PURE__ */ (0, _.jsxs)("div", {
+		className: [
+			"person-ava",
+			i ? "is-loaded" : "is-loading",
+			t
+		].filter(Boolean).join(" "),
+		children: [/* @__PURE__ */ (0, _.jsx)("span", {
+			className: `person-ava-skeleton${i ? " is-hidden" : ""}`,
+			"aria-hidden": "true",
+			children: /* @__PURE__ */ (0, _.jsx)("span", {
+				className: "ui-shimmer",
+				"aria-hidden": "true"
+			})
+		}), /* @__PURE__ */ (0, _.jsx)(k, {
+			ref: r,
+			src: e.avatar,
+			alt: "",
+			className: "person-ava-img",
+			priority: n,
+			onLoad: a,
+			onError: a
+		})]
+	});
+}
+function De({ src: e, hidden: t }) {
+	let n = A(e);
+	return (0, l.useEffect)(() => {
+		se(e, { priority: "high" });
+	}, [e]), /* @__PURE__ */ (0, _.jsxs)("span", {
+		className: `person-figure-skeleton${t ? " is-hidden" : ""}`,
+		"aria-hidden": "true",
+		children: [/* @__PURE__ */ (0, _.jsx)("span", {
+			className: "person-figure-skeleton-glass",
+			style: n,
+			"aria-hidden": "true"
+		}), /* @__PURE__ */ (0, _.jsx)("span", {
+			className: "ui-shimmer ui-shimmer--shaped",
+			style: n,
+			"aria-hidden": "true"
+		})]
+	});
+}
+function Oe({ person: e }) {
+	let t = e.avatarHero || e.avatar, { imgRef: n, loaded: r, markLoaded: i } = j(t);
+	return /* @__PURE__ */ (0, _.jsxs)("div", {
+		className: `person-figure${r ? " is-loaded" : " is-loading"}`,
+		children: [/* @__PURE__ */ (0, _.jsx)(De, {
+			src: t,
+			hidden: r
+		}), /* @__PURE__ */ (0, _.jsx)(k, {
+			ref: n,
+			src: t,
+			alt: e.name,
+			className: "person-figure-photo",
+			priority: !0,
+			onLoad: i,
+			onError: i
+		})]
+	});
+}
+function ke({ src: e }) {
+	let { imgRef: t, loaded: n, markLoaded: r } = j(e);
+	return /* @__PURE__ */ (0, _.jsxs)("span", {
+		className: `chip-icon-wrap${n ? " is-loaded" : " is-loading"}`,
+		children: [n ? null : /* @__PURE__ */ (0, _.jsx)("span", {
+			className: "chip-icon-skeleton",
+			"aria-hidden": "true",
+			children: /* @__PURE__ */ (0, _.jsx)("span", {
+				className: "ui-shimmer",
+				"aria-hidden": "true"
+			})
+		}), /* @__PURE__ */ (0, _.jsx)(k, {
+			ref: t,
+			src: e,
+			alt: "",
+			className: "chip-icon",
+			width: 50,
+			height: 50,
+			draggable: !1,
+			onLoad: r,
+			onError: r
+		})]
+	});
+}
+function Ae({ teamId: e, onTeamChange: t, onSelectPerson: n }) {
+	let r = pe[e], i = Math.max(0, 6 - (r.people.length % 6 || 6)) % 6;
+	return /* @__PURE__ */ (0, _.jsxs)("div", {
+		className: "content picker-content",
+		children: [
+			/* @__PURE__ */ (0, _.jsx)("h1", {
+				className: "picker-title",
+				children: "Кто вам помог?"
+			}),
+			/* @__PURE__ */ (0, _.jsxs)("div", {
+				className: "tabs",
+				"data-active": e,
+				role: "tablist",
+				"aria-label": "Отдел",
+				children: [/* @__PURE__ */ (0, _.jsx)("span", {
+					className: "tabs-thumb",
+					"aria-hidden": "true"
+				}), Object.values(pe).map((n) => {
+					let r = n.id === e;
+					return /* @__PURE__ */ (0, _.jsx)("button", {
+						type: "button",
+						role: "tab",
+						"aria-selected": r,
+						className: `tab ${r ? "is-active" : ""}`,
+						onClick: () => t(n.id),
+						children: n.label
+					}, n.id);
+				})]
+			}),
+			/* @__PURE__ */ (0, _.jsx)("div", {
+				className: "picker-body",
+				children: /* @__PURE__ */ (0, _.jsxs)("div", {
+					className: "person-grid",
+					role: "listbox",
+					"aria-label": r.label,
+					children: [r.people.map((e, t) => /* @__PURE__ */ (0, _.jsxs)("button", {
+						type: "button",
+						role: "option",
+						className: "person-card",
+						onClick: () => n(e.id),
+						children: [
+							/* @__PURE__ */ (0, _.jsx)("span", {
+								className: "person-card-bg",
+								"aria-hidden": !0
+							}),
+							/* @__PURE__ */ (0, _.jsx)(Ee, {
+								person: e,
+								priority: t < 6
+							}),
+							/* @__PURE__ */ (0, _.jsxs)("span", {
+								className: "person-card-name",
+								children: [/* @__PURE__ */ (0, _.jsx)("span", { children: e.name }), /* @__PURE__ */ (0, _.jsx)("span", { children: e.surname })]
+							})
+						]
+					}, e.id)), Array.from({ length: i }, (e, t) => /* @__PURE__ */ (0, _.jsx)("div", {
+						className: "person-card person-card--filler",
+						"aria-hidden": !0
+					}, `filler-${t}`))]
+				})
+			})
+		]
+	});
+}
+function je() {
+	let e = (0, l.useMemo)(() => ge(), []), [t, n] = (0, l.useState)(e ? "rate" : "picker"), [r, i] = (0, l.useState)(e?.teamId ?? he() ?? "web"), [a, o] = (0, l.useState)(e?.personId ?? null), [s, c] = (0, l.useState)(e?.personId ?? null), [u, d] = (0, l.useState)(3), [f, m] = (0, l.useState)(""), [g, y] = (0, l.useState)(""), [b, x] = (0, l.useState)(!1), [ee, S] = (0, l.useState)(!1), [re, w] = (0, l.useState)(""), [T, ie] = (0, l.useState)(!1), [ae, oe] = (0, l.useState)(!1), [se, ce] = (0, l.useState)([]), [O, le] = (0, l.useState)(null), A = (0, l.useRef)(null), j = (0, l.useMemo)(() => me.find((e) => e.id === a) ?? null, [a]), _e = v[u - 1], be = C(u), xe = te(u);
+	(0, l.useEffect)(() => {
+		if (t !== "rate") {
+			le(null);
+			return;
+		}
+		let e = !1, n = 0, r = (e) => {
+			for (let t = 0; t < v.length; t += 1) {
+				let n = (e + t) % v.length;
+				if (v[n].id !== u) return {
+					id: v[n].id,
+					index: n
+				};
+			}
+			return null;
+		}, i = (t) => {
+			if (e) return;
+			let a = r(t);
+			a && (le(a.id), n = window.setTimeout(() => {
+				e || i(a.index + 1);
+			}, 1850));
+		};
+		return i(0), () => {
+			e = !0, window.clearTimeout(n), le(null);
+		};
+	}, [t, u]), (0, l.useLayoutEffect)(() => {
+		let e = A.current;
+		if (!e) return;
+		e.style.height = "0px";
+		let t = window.getComputedStyle(e), n = Number.parseFloat(t.fontSize) || 16, r = t.lineHeight === "normal" ? n * 1.35 : Number.parseFloat(t.lineHeight) || n * 1.35, i = r * 3, a = e.scrollHeight, o = Math.min(Math.max(a, r), i);
+		e.style.height = `${o}px`, e.style.overflowY = a > i + 1 ? "auto" : "hidden";
+	}, [g, t]), (0, l.useEffect)(() => {
+		if (E("/assets/btn-glow1.svg", { priority: "high" }), E("/assets/btn-glow2.svg", { priority: "high" }), E("/assets/btn-glow3.svg", { priority: "high" }), E("/assets/btn-glow2-hover.svg", { priority: "idle" }), E("/assets/btn-glow3-hover.svg", { priority: "idle" }), e) {
+			fe(me.find((t) => t.id === e.personId) ?? null, 3, "high"), [
+				1,
+				2,
+				4,
+				5
+			].forEach((e) => {
+				D(e, "idle"), ue(e, "idle");
+			});
+			return;
+		}
+		let t = he() ?? "web";
+		de(pe[t], "high"), de(t === "web" ? pe.graph : pe.web, "idle"), v.forEach((e) => E(e.off, { priority: "idle" })), ue(3, "idle"), [
+			1,
+			2,
+			4,
+			5
+		].forEach((e) => ue(e, "idle"));
+	}, [e]), (0, l.useEffect)(() => {
+		de(pe[r], "high"), de(r === "web" ? pe.graph : pe.web, "idle");
+	}, [r]), (0, l.useEffect)(() => {
+		t !== "rate" || !j || fe(j, u, "high");
+	}, [
+		t,
+		j,
+		u
+	]), (0, l.useEffect)(() => {
+		function e() {
+			let e = ge();
+			e ? (i(e.teamId), o(e.personId), c(e.personId), n("rate")) : (o(null), c(null), i(he() ?? "web"), n("picker"));
+		}
+		return window.addEventListener("popstate", e), () => window.removeEventListener("popstate", e);
+	}, []);
+	function Ce() {
+		let e = he() ?? "web";
+		a ? (e = pe.graph.people.some((e) => e.id === a) ? "graph" : "web", c(a)) : c(null), i(e), ie(!1), oe(!1), n("picker"), ve(e);
+	}
+	function Ee(e) {
+		let t = e ?? s;
+		t && (o(t), c(t), d(3), y(""), ce([]), ie(!1), oe(!1), n("rate"), ye(t));
+	}
+	function De(e) {
+		ce((t) => t.includes(e) ? t.filter((t) => t !== e) : [...t, e]);
+	}
+	function je(e) {
+		d(e), ce([]);
+	}
+	async function Me() {
+		if (!ee) {
+			if (!f.trim()) {
+				ie(!0), oe(!1), window.requestAnimationFrame(() => oe(!0));
+				return;
+			}
+			ie(!1), oe(!1), w(""), S(!0);
+			try {
+				await h({
+					name: j.fullName,
+					project: f,
+					comment: ne(se, be, g),
+					mark: u,
+					markDescription: _e.label,
+					sent: p()
+				}), x(!0);
+			} catch (e) {
+				console.error("Feedbacker sheet submit failed:", e), w(e?.message || "Не удалось отправить отзыв"), window.setTimeout(() => w(""), 4200);
+			} finally {
+				S(!1);
+			}
+		}
+	}
+	function Ne() {
+		let e = j ? pe.graph.people.some((e) => e.id === j.id) ? "graph" : "web" : he() ?? "web";
+		x(!1), o(null), c(null), i(e), n("picker"), y(""), ce([]), d(3), m(""), w(""), ie(!1), oe(!1), ve(e);
+	}
+	return /* @__PURE__ */ (0, _.jsxs)("div", {
+		className: `screen${t === "picker" || !j ? " screen--picker" : ""}`,
+		children: [
+			t === "picker" || !j ? /* @__PURE__ */ (0, _.jsx)(Ae, {
+				teamId: r,
+				onTeamChange: (e) => {
+					i(e), c(null), ve(e);
+				},
+				onSelectPerson: Ee
+			}) : /* @__PURE__ */ (0, _.jsxs)("div", {
+				className: "content",
+				children: [
+					/* @__PURE__ */ (0, _.jsxs)("header", {
+						className: "title",
+						children: [/* @__PURE__ */ (0, _.jsx)("h1", { children: "Оцените результат работы" }), /* @__PURE__ */ (0, _.jsxs)("div", {
+							className: "title-row",
+							children: [/* @__PURE__ */ (0, _.jsx)("h2", { children: j.shortName }), /* @__PURE__ */ (0, _.jsx)("button", {
+								type: "button",
+								className: "btn-secondary",
+								onClick: Ce,
+								children: "Выбрать другого"
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, _.jsxs)("div", {
+						className: "body",
+						children: [/* @__PURE__ */ (0, _.jsxs)("div", {
+							className: "person",
+							children: [/* @__PURE__ */ (0, _.jsx)(k, {
+								src: "/assets/glow.svg",
+								className: "person-glow",
+								priority: !0
+							}), /* @__PURE__ */ (0, _.jsx)(Oe, { person: j })]
+						}), /* @__PURE__ */ (0, _.jsxs)("div", {
+							className: "feedback",
+							children: [/* @__PURE__ */ (0, _.jsx)("div", {
+								className: "hearts-block",
+								children: /* @__PURE__ */ (0, _.jsx)("div", {
+									className: "hearts",
+									role: "radiogroup",
+									"aria-label": "Оценка",
+									children: v.map((e) => {
+										let t = u === e.id;
+										return /* @__PURE__ */ (0, _.jsxs)("div", {
+											className: `heart-item${t ? " is-active" : ""}`,
+											children: [/* @__PURE__ */ (0, _.jsx)(Se, {
+												item: e,
+												selected: u === e.id,
+												breathing: O === e.id,
+												onSelect: je
+											}), /* @__PURE__ */ (0, _.jsx)("span", {
+												className: "heart-label",
+												"aria-hidden": !t,
+												children: e.label
+											})]
+										}, e.id);
+									})
+								})
+							}), /* @__PURE__ */ (0, _.jsxs)("div", {
+								className: "fields",
+								children: [
+									/* @__PURE__ */ (0, _.jsxs)("div", {
+										className: "field-task-wrap",
+										children: [/* @__PURE__ */ (0, _.jsxs)("div", {
+											className: `field field--task${T ? " is-invalid" : ""}${ae ? " is-shake" : ""}`,
+											onAnimationEnd: (e) => {
+												e.animationName === "field-shake" && oe(!1);
+											},
+											children: [/* @__PURE__ */ (0, _.jsx)("input", {
+												id: "task-id",
+												value: f,
+												onChange: (e) => {
+													m(e.target.value.replace(/\D/g, "")), T && ie(!1), ae && oe(!1);
+												},
+												inputMode: "numeric",
+												placeholder: " ",
+												"aria-label": "Номер задачи",
+												"aria-required": "true",
+												"aria-invalid": T,
+												"aria-describedby": T ? "task-error" : void 0
+											}), /* @__PURE__ */ (0, _.jsx)("label", {
+												className: "field-label",
+												htmlFor: "task-id",
+												children: "Задача #"
+											})]
+										}), T ? /* @__PURE__ */ (0, _.jsx)("p", {
+											className: "field-hint-error",
+											id: "task-error",
+											role: "alert",
+											children: "Впишите номер задачи"
+										}) : null]
+									}),
+									/* @__PURE__ */ (0, _.jsxs)("div", {
+										className: "chips-block",
+										children: [/* @__PURE__ */ (0, _.jsx)("h3", {
+											className: "chips-heading",
+											children: xe
+										}), /* @__PURE__ */ (0, _.jsx)("div", {
+											className: "chips",
+											role: "group",
+											"aria-label": xe,
+											children: be.map((e) => {
+												let t = se.includes(e.id);
+												return /* @__PURE__ */ (0, _.jsxs)("button", {
+													type: "button",
+													className: `chip${t ? " is-active" : ""}`,
+													"aria-pressed": t,
+													onClick: () => De(e.id),
+													children: [/* @__PURE__ */ (0, _.jsx)(ke, { src: e.icon }), /* @__PURE__ */ (0, _.jsx)("span", {
+														className: "chip-text",
+														children: e.lines.map((e) => /* @__PURE__ */ (0, _.jsx)("span", { children: e }, e))
+													})]
+												}, e.id);
+											})
+										})]
+									}),
+									/* @__PURE__ */ (0, _.jsxs)("div", {
+										className: "field field--review",
+										children: [/* @__PURE__ */ (0, _.jsx)("textarea", {
+											id: "feedback",
+											ref: A,
+											value: g,
+											onChange: (e) => y(e.target.value),
+											rows: 1,
+											placeholder: " "
+										}), /* @__PURE__ */ (0, _.jsx)("label", {
+											className: "field-label",
+											htmlFor: "feedback",
+											children: "Ваш отзыв"
+										})]
+									})
+								]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, _.jsx)(we, {
+						onClick: Me,
+						disabled: ee,
+						children: ee ? "Отправка…" : "Отправить"
+					})
+				]
+			}),
+			b && /* @__PURE__ */ (0, _.jsx)(Te, { onClose: Ne }),
+			re && /* @__PURE__ */ (0, _.jsx)("div", {
+				className: "toast toast--error",
+				role: "alert",
+				children: re
+			})
+		]
+	});
+}
+//#endregion
+//#region tilda/entry.jsx
+function Me(e) {
+	let t = (0, u.createRoot)(e);
+	return t.render(/* @__PURE__ */ (0, _.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, _.jsx)(je, {}) })), t;
+}
+//#endregion
+export { Me as mount };
+</script>

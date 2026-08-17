@@ -1,0 +1,86 @@
+[
+  {
+    "n": 0,
+    "name": "Code.gs",
+    "title": "Шаг 00: Code.gs (Apps Script — только если меняли таблицу)",
+    "file": "READY-COPY/Code.gs",
+    "bytes": 9739
+  },
+  {
+    "n": 1,
+    "name": "01-setup-and-file-links.html",
+    "title": "Шаг 01: setup-and-file-links",
+    "file": "READY-COPY/01-setup-and-file-links.html",
+    "bytes": 6935
+  },
+  {
+    "n": 2,
+    "name": "02-styles.html",
+    "title": "Шаг 02: styles",
+    "file": "READY-COPY/02-styles.html",
+    "bytes": 43753
+  },
+  {
+    "n": 3,
+    "name": "03-javascript-part-01.html",
+    "title": "Шаг 03: javascript-part-01",
+    "file": "READY-COPY/03-javascript-part-01.html",
+    "bytes": 37868
+  },
+  {
+    "n": 4,
+    "name": "04-javascript-part-02.html",
+    "title": "Шаг 04: javascript-part-02",
+    "file": "READY-COPY/04-javascript-part-02.html",
+    "bytes": 38121
+  },
+  {
+    "n": 5,
+    "name": "05-javascript-part-03.html",
+    "title": "Шаг 05: javascript-part-03",
+    "file": "READY-COPY/05-javascript-part-03.html",
+    "bytes": 38035
+  },
+  {
+    "n": 6,
+    "name": "06-javascript-part-04.html",
+    "title": "Шаг 06: javascript-part-04",
+    "file": "READY-COPY/06-javascript-part-04.html",
+    "bytes": 38106
+  },
+  {
+    "n": 7,
+    "name": "07-javascript-part-05.html",
+    "title": "Шаг 07: javascript-part-05",
+    "file": "READY-COPY/07-javascript-part-05.html",
+    "bytes": 38103
+  },
+  {
+    "n": 8,
+    "name": "08-javascript-part-06.html",
+    "title": "Шаг 08: javascript-part-06",
+    "file": "READY-COPY/08-javascript-part-06.html",
+    "bytes": 38087
+  },
+  {
+    "n": 9,
+    "name": "09-javascript-part-07.html",
+    "title": "Шаг 09: javascript-part-07",
+    "file": "READY-COPY/09-javascript-part-07.html",
+    "bytes": 39116
+  },
+  {
+    "n": 10,
+    "name": "10-javascript-part-08.html",
+    "title": "Шаг 10: javascript-part-08",
+    "file": "READY-COPY/10-javascript-part-08.html",
+    "bytes": 32964
+  },
+  {
+    "n": 11,
+    "name": "11-start.html",
+    "title": "Шаг 11: start",
+    "file": "READY-COPY/11-start.html",
+    "bytes": 7125
+  }
+]

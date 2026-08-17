@@ -1,0 +1,22 @@
+date: 2026-08-14 16:04:00 +0300
+status: fixed — etalon v2 (final)
+copied_from: etalon_copy working tree
+parent_etalon: etalon-2026-08-11 (frozen — do not modify)
+git_head: b5fdd3106eea846fc3d104d7d004b34cc9af6452
+git_branch: main
+live_page: https://i.transport.mos.ru/des_feedback
+sheets_webapp: https://script.google.com/macros/s/AKfycbwDqpU9purf7AqNfsVq_n48uap3CrziitBgwP-37Ws1vBxeIw7dVqYRF5o_hKC8DZfOTw/exec
+spreadsheet: https://docs.google.com/spreadsheets/d/1Zep-v3wXnR31nM9WYmxHZanhJc1ftj9HyWqXtyXRf_4/edit
+sheet_name: Feedbacker_V3
+note: |
+  Etalon v2 — финальная фиксация 2026-08-14.
+  Live: i.transport.mos.ru/des_feedback
+  URL-параметры:
+    ?designer=<id> — сразу экран оценки (без ?design=)
+    ?design=web | ?design=graph — picker с нужной вкладкой; URL синхронизируется при переключении
+  Google Sheets Feedbacker_V3 + Apps Script V3:
+    sent = Date (не текст), календарь в столбце E, setup: .../exec?action=setup
+  Tilda: READY-COPY/ + copy-one-click.html (блоки 01–11).
+    npm run build:tilda — пересборка export при изменениях.
+  Проверка: scripts/verify-des-feedback.mjs, scripts/verify-design-param.mjs
+  Очищено 2026-08-17: без node_modules, dist, скриншотов, дубликатов export.

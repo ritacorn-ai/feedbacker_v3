@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedbacker — копирование блоков T123</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #14071b;
+    color: #fff;
+    padding: 24px 16px 64px;
+  }
+  header { max-width: 860px; margin: 0 auto 24px; }
+  h1 { margin: 0 0 10px; font-size: 28px; }
+  .hint { color: #9e83b7; line-height: 1.45; font-size: 15px; }
+  main { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+  .row {
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    background: #1d0c28;
+    border: 1px solid #6b4e7b88;
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .num {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: #8a38f5; font-weight: 700;
+  }
+  .num.z { background: #2f9e64; }
+  .title { font-weight: 600; }
+  .sub { font-size: 12px; color: #9e83b7; margin-top: 4px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  button, .link-btn {
+    border: 0; border-radius: 999px; padding: 12px 18px;
+    background: linear-gradient(#8a38f5, #7f3bd7);
+    color: #fff; font-weight: 700; cursor: pointer; min-width: 120px;
+    text-decoration: none; display: inline-grid; place-items: center;
+    font-size: 14px;
+  }
+  .link-btn { background: #2a1738; border: 1px solid #6b4e7b; min-width: auto; padding: 12px 14px; }
+  button.ok { background: #2f9e64; }
+  .err { color: #ff8a8a; max-width: 860px; margin: 0 auto 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Feedbacker — скопируйте блоки в Tilda</h1>
+  <div class="hint">
+    Вставьте по порядку <b>01 → 11</b> в блоки T123 на
+    <a href="https://i.transport.mos.ru/des_feedback" style="color:#d8c4ef">des_feedback</a>.
+    <br>Шаг 00 (Code.gs) нужен только если обновляете Google Apps Script.
+    <br>В блоке 01 уже прописаны CDN и sheetsWebAppUrl.
+    <br>Если кнопка не сработала — откройте файл через «Файл» и скопируйте вручную.
+  </div>
+</header>
+<p class="err" id="err" hidden></p>
+<main id="list"></main>
+<script>
+const list = document.getElementById('list');
+const err = document.getElementById('err');
+const cache = new Map();
+
+function showError(message) {
+  err.hidden = false;
+  err.textContent = message;
+}
+
+async function loadBlockCode(block) {
+  if (cache.has(block.file)) return cache.get(block.file);
+  const response = await fetch(block.file, { cache: 'no-store' });
+  if (!response.ok) throw new Error('Не удалось загрузить ' + block.file);
+  const code = await response.text();
+  cache.set(block.file, code);
+  return code;
+}
+
+fetch('copy-manifest.json', { cache: 'no-store' })
+  .then((response) => {
+    if (!response.ok) throw new Error('Не найден copy-manifest.json — пересоберите export');
+    return response.json();
+  })
+  .then((blocks) => {
+    for (const block of blocks) {
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = `
+        <div class="num${block.n === 0 ? ' z' : ''}">${String(block.n).padStart(2, '0')}</div>
+        <div>
+          <div class="title">${block.title}</div>
+          <div class="sub">${block.name} · ${block.bytes.toLocaleString('ru-RU')} байт</div>
+        </div>
+        <div class="actions">
+          <a class="link-btn" href="${block.file}" target="_blank" rel="noopener">Файл</a>
+          <button type="button">Копировать</button>
+        </div>
+      `;
+      const btn = row.querySelector('button');
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        try {
+          const code = await loadBlockCode(block);
+          await navigator.clipboard.writeText(code);
+          btn.textContent = 'Скопировано';
+          btn.classList.add('ok');
+          window.setTimeout(() => {
+            btn.textContent = 'Копировать';
+            btn.classList.remove('ok');
+          }, 1600);
+        } catch (error) {
+          showError(error.message || 'Ошибка копирования');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+      list.append(row);
+    }
+  })
+  .catch((error) => showError(error.message || 'Ошибка загрузки списка блоков'));
+</script>
+</body>
+</html>

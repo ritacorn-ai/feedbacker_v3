@@ -1,0 +1,203 @@
+<!-- БЛОК 11 — ЗАПУСК. ДОЛЖЕН БЫТЬ ПОСЛЕДНИМ -->
+<script>
+(() => {
+  'use strict';
+
+  const state = window.__FEEDBACKER_T123__;
+  const host = document.getElementById('feedbacker-t123-host');
+  if (!state || !host || host.shadowRoot) return;
+
+  const registerAnimatedAngles = () => {
+    const props = [
+      ['--gradient-angle', '0deg'],
+      ['--gradient-person-angle', '0deg'],
+      ['--gradient-chip-angle', '0deg'],
+      ['--rim-angle', '128.37deg'],
+    ];
+    if (window.CSS && typeof CSS.registerProperty === 'function') {
+      for (const [name, initialValue] of props) {
+        try {
+          CSS.registerProperty({
+            name,
+            syntax: '<angle>',
+            inherits: false,
+            initialValue,
+          });
+        } catch (ignore) {}
+      }
+    }
+    if (!document.getElementById('feedbacker-css-properties')) {
+      const propStyle = document.createElement('style');
+      propStyle.id = 'feedbacker-css-properties';
+      propStyle.textContent = [
+        '@property --gradient-angle{syntax:"<angle>";inherits:false;initial-value:0deg}',
+        '@property --gradient-person-angle{syntax:"<angle>";inherits:false;initial-value:0deg}',
+        '@property --gradient-chip-angle{syntax:"<angle>";inherits:false;initial-value:0deg}',
+        '@property --rim-angle{syntax:"<angle>";inherits:false;initial-value:128.37deg}',
+      ].join('');
+      document.documentElement.appendChild(propStyle);
+    }
+  };
+  registerAnimatedAngles();
+
+
+  /* feedbacker-person-param:designer */
+  const PERSON_PARAM = 'designer';
+  const LEGACY_PARAM = 'utm_content';
+  const DESIGN_PARAM = 'design';
+  const spGetNative = URLSearchParams.prototype.get;
+  const spSetNative = URLSearchParams.prototype.set;
+  const spDeleteNative = URLSearchParams.prototype.delete;
+
+  const readPersonId = (params) => {
+    const raw =
+      spGetNative.call(params, PERSON_PARAM) ||
+      spGetNative.call(params, LEGACY_PARAM) ||
+      '';
+    return String(raw).trim();
+  };
+
+  const readDesignTeam = (params) => {
+    const raw = spGetNative.call(params, DESIGN_PARAM);
+    if (!raw) return '';
+    const value = String(raw).trim().toLowerCase();
+    return value === 'graph' || value === 'web' ? value : '';
+  };
+
+  const toPublicPersonUrl = (url) => {
+    if (url == null || url === '') return url;
+    try {
+      const parsed = new URL(String(url), window.location.href);
+      const id = readPersonId(parsed.searchParams);
+      const design = readDesignTeam(parsed.searchParams);
+      spDeleteNative.call(parsed.searchParams, PERSON_PARAM);
+      spDeleteNative.call(parsed.searchParams, LEGACY_PARAM);
+      spDeleteNative.call(parsed.searchParams, DESIGN_PARAM);
+      if (id) {
+        spSetNative.call(parsed.searchParams, PERSON_PARAM, id.toLowerCase());
+      } else if (design) {
+        spSetNative.call(parsed.searchParams, DESIGN_PARAM, design);
+      }
+      return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    } catch (ignore) {
+      return url;
+    }
+  };
+
+  URLSearchParams.prototype.get = function (name) {
+    let value = spGetNative.call(this, name);
+    if ((value == null || value === '') && name === LEGACY_PARAM) {
+      value = spGetNative.call(this, PERSON_PARAM);
+    }
+    if ((value == null || value === '') && name === PERSON_PARAM) {
+      value = spGetNative.call(this, LEGACY_PARAM);
+    }
+    return value;
+  };
+
+  URLSearchParams.prototype.set = function (name, value) {
+    if (name === PERSON_PARAM || name === LEGACY_PARAM) {
+      spSetNative.call(this, PERSON_PARAM, value);
+      spSetNative.call(this, LEGACY_PARAM, value);
+      return;
+    }
+    return spSetNative.call(this, name, value);
+  };
+
+  URLSearchParams.prototype.delete = function (name) {
+    if (name === PERSON_PARAM || name === LEGACY_PARAM) {
+      spDeleteNative.call(this, PERSON_PARAM);
+      spDeleteNative.call(this, LEGACY_PARAM);
+      return;
+    }
+    return spDeleteNative.call(this, name);
+  };
+
+  const patchHistory = (method) => {
+    const original = window.history[method].bind(window.history);
+    window.history[method] = function (state, title, url) {
+      if (typeof url === 'string') url = toPublicPersonUrl(url);
+      return original(state, title, url);
+    };
+  };
+  patchHistory('pushState');
+  patchHistory('replaceState');
+
+  const normalized = toPublicPersonUrl(window.location.href);
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (normalized !== current) {
+    window.history.replaceState(window.history.state, '', normalized);
+  }
+
+  const syncPickerDesignUrl = (teamId) => {
+    if (teamId !== 'graph' && teamId !== 'web') return;
+    if (readPersonId(new URL(window.location.href).searchParams)) return;
+    const parsed = new URL(window.location.href);
+    spDeleteNative.call(parsed.searchParams, PERSON_PARAM);
+    spDeleteNative.call(parsed.searchParams, LEGACY_PARAM);
+    spSetNative.call(parsed.searchParams, DESIGN_PARAM, teamId);
+    const next = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    const cur = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next !== cur) window.history.pushState({}, '', next);
+  };
+
+  const setupPickerDesignUrlSync = (root) => {
+    if (window.__FEEDBACKER_DESIGN_URL_SYNC_IN_APP__) return;
+    const tabs = root.querySelector('.tabs[data-active]');
+    if (!tabs) return;
+    const apply = () => {
+      if (!root.querySelector('.picker-content')) return;
+      syncPickerDesignUrl(tabs.getAttribute('data-active'));
+    };
+    new MutationObserver(apply).observe(tabs, {
+      attributes: true,
+      attributeFilter: ['data-active'],
+    });
+    apply();
+  };
+
+  const replaceFilePaths = (source) => {
+    let result = source;
+    for (const [originalPath, publishedUrl] of Object.entries(state.files)) {
+      result = result.split(originalPath).join(publishedUrl);
+    }
+    return result;
+  };
+
+  const cssSource = Array.from(
+    document.querySelectorAll('script[data-feedbacker-t123-css]')
+  ).map((node) => node.textContent).join('');
+
+  const moduleSource = Array.from(
+    document.querySelectorAll('script[data-feedbacker-t123-js]')
+  ).sort((left, right) =>
+    left.dataset.feedbackerT123Js.localeCompare(right.dataset.feedbackerT123Js)
+  ).map((node) => node.textContent).join('');
+
+  const shadow = host.attachShadow({ mode: 'open' });
+  const style = document.createElement('style');
+  const root = document.createElement('div');
+  root.id = 'root';
+  style.textContent = replaceFilePaths(cssSource);
+  shadow.append(style, root);
+
+  const moduleUrl = URL.createObjectURL(
+    new Blob([replaceFilePaths(moduleSource)], { type: 'text/javascript' })
+  );
+
+  window.__FEEDBACKER_RUNTIME__ = {
+    sheetsWebAppUrl: state.sheetsWebAppUrl || '',
+  };
+
+  import(moduleUrl)
+    .then(({ mount }) => {
+      mount(root);
+      setupPickerDesignUrlSync(root);
+    })
+    .catch((error) => console.error('Feedbacker failed to start:', error))
+    .finally(() => {
+      URL.revokeObjectURL(moduleUrl);
+      delete window.__FEEDBACKER_T123__;
+    });
+})();
+</script>

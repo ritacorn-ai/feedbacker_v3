@@ -1,0 +1,4 @@
+node_modules/
+dist/
+tilda-export/.build/
+.DS_Store
